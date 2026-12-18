@@ -93,11 +93,21 @@ textarea:focus-visible {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 14px;
+  gap: 8px;
+  padding: 0 12px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   z-index: 40;
+}
+
+.os-topbar .os-select {
+  flex: none;
+  height: 32px;
+  min-width: 136px;
+  max-width: 196px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .os-brand {
@@ -1312,7 +1322,8 @@ textarea:focus-visible {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 7px;
   padding: 6px 10px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(10px);
@@ -1320,8 +1331,23 @@ textarea:focus-visible {
   border-radius: 12px;
   box-shadow: var(--shadow);
   z-index: 20;
-  max-width: calc(100% - 28px);
+  max-width: calc(100% - 20px);
   overflow-x: auto;
+}
+
+.os-canvas-toolbar .os-select.compact {
+  flex: none;
+  height: 28px;
+  min-width: 96px;
+  white-space: nowrap;
+}
+
+.os-canvas-toolbar .os-btn,
+.os-canvas-toolbar .os-icon-btn,
+.os-canvas-toolbar .os-toggle,
+.os-canvas-toolbar .os-sep,
+.os-canvas-toolbar .os-zoom-val {
+  flex: none;
 }
 
 .os-toggle {
@@ -2395,14 +2421,17 @@ dialog.os-dialog::backdrop {
   font-size: 13px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1240px) {
   .hide-sm {
     display: none;
   }
+  .os-brand-text small {
+    max-width: 120px;
+  }
   .os-left {
-    width: 250px;
+    width: 246px;
   }
   .os-right {
-    width: 310px;
+    width: 300px;
   }
 }

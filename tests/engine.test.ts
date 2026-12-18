@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { jpEnterpriseTemplate } from '../src/templates/jp-enterprise';
-import { buildOrgIndex, computeOrgStats, computeScenarioDiff } from '../src/engine';
+import { buildOrgIndex, computeOrgStats, computeScenarioDiff, getNodePath } from '../src/engine';
 import { runDiagnostics } from '../src/engine/diagnostics';
 import { computeLayout } from '../src/engine/layout';
 import * as M from '../src/engine/mutations';
@@ -17,6 +17,8 @@ describe('OrgStudio Core Engine', () => {
     expect(idx.primaryOf.jp1?.nodeId).toBe('n_co');
     // n_adm has jp1 (concurrent=true -> 0) + n_hr (jp4 -> 1)
     expect(idx.headcount.n_adm).toBe(1);
+    // Root node path should return root unit name instead of empty string
+    expect(getNodePath(baseline, idx, baseline.rootId)).toBe(baseline.nodes[baseline.rootId].name);
   });
 
   it('supports adding, moving, merging, and deleting nodes safely', () => {

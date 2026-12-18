@@ -353,13 +353,20 @@ export const TalentDirectory: React.FC<TalentDirectoryProps> = ({
                       </td>
                       <td data-label={t(locale, 'talent.colOrgPos')}>
                         <div className="os-org-cell">
-                          {orgPath ? (
+                          {pl ? (
                             <>
-                              <strong>{orgPath}</strong>
-                              <small>{pl?.role || p.title || ''}</small>
+                              <strong>{orgPath || activeScenario.data.nodes[pl.nodeId]?.name}</strong>
+                              <small>
+                                {[pl.role, p.title && p.title !== pl.role ? p.title : '']
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </small>
                             </>
                           ) : (
-                            <span className="os-unassigned-text">{t(locale, 'left.notInChart')}</span>
+                            <>
+                              <span className="os-unassigned-text">{t(locale, 'left.notInChart')}</span>
+                              {p.title && <small>{p.title}</small>}
+                            </>
                           )}
                         </div>
                       </td>

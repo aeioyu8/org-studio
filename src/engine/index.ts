@@ -140,7 +140,7 @@ export function getNodePath(data: OrgData, index: OrgIndex, nodeId: string, skip
   let cur: string | null | undefined = nodeId;
   let guard = 0;
   while (cur && data.nodes[cur] && guard < 32) {
-    if (skipRoot && cur === data.rootId) break;
+    if (skipRoot && cur === data.rootId && names.length > 0) break;
     names.unshift(data.nodes[cur].name);
     cur = index.parentOf[cur];
     guard += 1;
