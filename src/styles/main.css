@@ -1318,12 +1318,13 @@ textarea:focus-visible {
 .os-canvas-toolbar {
   position: absolute;
   left: 50%;
-  bottom: 14px;
+  bottom: 12px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
-  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   padding: 6px 10px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(10px);
@@ -1332,7 +1333,6 @@ textarea:focus-visible {
   box-shadow: var(--shadow);
   z-index: 20;
   max-width: calc(100% - 20px);
-  overflow-x: auto;
 }
 
 .os-canvas-toolbar .os-select.compact {
