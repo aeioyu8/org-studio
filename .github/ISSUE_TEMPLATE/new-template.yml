@@ -1,0 +1,29 @@
+name: New Organization Template
+description: Propose or submit a new country / industry organization template (e.g., Healthcare, Consulting, Startup, Korean Chaebol)
+title: "[Template]: "
+labels: ["template", "enhancement"]
+body:
+  - type: input
+    id: region
+    attributes:
+      label: Country / Industry / Organization Type
+      placeholder: "e.g., Hospital / Healthcare System, Korean Enterprise, Consulting Firm"
+    validations:
+      required: true
+  - type: textarea
+    id: levels
+    attributes:
+      label: Hierarchy Levels & Default Leadership Roles
+      placeholder: "e.g., Hospital -> Clinical Center -> Department -> Ward / Nursing Unit"
+    validations:
+      required: true
+  - type: textarea
+    id: categories
+    attributes:
+      label: Workforce Categories & Governance Rules
+      placeholder: "e.g., Physicians / Nurses / Admin; Admin ratio cap <= 20%; License expiry tracking"
+  - type: textarea
+    id: fields
+    attributes:
+      label: Template-Specific Domain Fields
+      placeholder: "e.g., Medical License #, Specialty, Shift Group"

@@ -1,0 +1,44 @@
+name: Release Offline HTML & Skill Bundle
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & Test
+        run: |
+          npm ci
+          npm test
+
+      - name: Build Offline Single-File HTML
+        run: |
+          npm run build:singlefile
+          cp dist-singlefile/index.html "OrgStudio-${GITHUB_REF_NAME}-offline.html"
+
+      - name: Package Companion AI Skill
+        run: |
+          (cd skills && zip -r "../org-resume-import-skill-${GITHUB_REF_NAME}.zip" org-resume-import)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            OrgStudio-${{ github.ref_name }}-offline.html
+            org-resume-import-skill-${{ github.ref_name }}.zip

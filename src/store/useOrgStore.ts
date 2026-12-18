@@ -548,6 +548,7 @@ export function useOrgStore() {
       const person = workspace.people[personId];
       if (!node || !slot || !person) return;
 
+      const snapshotBefore = activeScenario.data;
       const curPrimary = orgIndex.primaryOf[personId];
       const existingIncumbent = slot.personId && !slot.concurrent && slot.personId !== personId ? slot.personId : null;
 
@@ -556,8 +557,7 @@ export function useOrgStore() {
         actions.push({
           label: t(locale, 'toast.switchToConcurrent'),
           onClick: () => {
-            undo();
-            mutateActiveOrg((d) => M.assignPersonToSlot(d, nodeId, slotId, personId, 'concurrent'));
+            mutateActiveOrg(() => M.assignPersonToSlot(snapshotBefore, nodeId, slotId, personId, 'concurrent'));
           },
         });
       }
@@ -565,8 +565,7 @@ export function useOrgStore() {
         actions.push({
           label: t(locale, 'toast.switchToSwap'),
           onClick: () => {
-            undo();
-            mutateActiveOrg((d) => M.assignPersonToSlot(d, nodeId, slotId, personId, 'swap'));
+            mutateActiveOrg(() => M.assignPersonToSlot(snapshotBefore, nodeId, slotId, personId, 'swap'));
           },
         });
       }
@@ -585,14 +584,14 @@ export function useOrgStore() {
       const node = activeScenario.data.nodes[nodeId];
       const person = workspace.people[personId];
       if (!node || !person) return;
+      const snapshotBefore = activeScenario.data;
       const curPrimary = orgIndex.primaryOf[personId];
       const actions: ToastAction[] = [];
       if (!concurrent && curPrimary && curPrimary.nodeId !== nodeId && person.kind !== 'tbd') {
         actions.push({
           label: t(locale, 'toast.switchToPartTime'),
           onClick: () => {
-            undo();
-            mutateActiveOrg((d) => M.assignPersonAsMember(d, nodeId, personId, role, true));
+            mutateActiveOrg(() => M.assignPersonAsMember(snapshotBefore, nodeId, personId, role, true));
           },
         });
       }
