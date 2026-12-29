@@ -29,3 +29,5 @@ npm run build:singlefile # Verify offline single-file HTML bundle
 ```
 
 Please keep all sample data strictly synthetic (no real personal information or proprietary company names).
+
+Please follow our [code of conduct](CODE_OF_CONDUCT.md). Join [Discussions](https://github.com/aeioyu8/org-studio/discussions) for template ideas and usage questions. For vulnerabilities, follow the [security policy](SECURITY.md).
