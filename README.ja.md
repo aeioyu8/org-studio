@@ -76,6 +76,10 @@ npm test                 # ユニットテスト
 npm run build:singlefile # 単一オフライン HTML ビルド
 ```
 
+## エージェント向けツール
+
+[CLI と MCP サーバー](docs/AGENT.md) でワークスペースの作成、組織案の分析、履歴書データの検証ができます。ご質問は [Discussions](https://github.com/aeioyu8/org-studio/discussions) へどうぞ。
+
 ## ライセンス
 
 [MIT](./LICENSE)

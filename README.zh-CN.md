@@ -132,6 +132,10 @@ npm run build:singlefile # 打包单文件离线 HTML (dist-singlefile/index.htm
 
 ---
 
+## Agent 工具
+
+通过 [CLI 和 MCP 服务](docs/AGENT.md) 创建工作区、分析组织方案、校验简历批次。欢迎在 [Discussions](https://github.com/aeioyu8/org-studio/discussions) 提问或反馈。
+
 ## 路线图 & 欢迎共建
 
 - [x] 交互式拖拽画布、兼任/互换/继任者、实时 Diff、规则诊断与撤销重做

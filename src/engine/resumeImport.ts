@@ -9,9 +9,11 @@ import { uid } from './mutations';
 
 const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/;
 
+type ResumeIdentity = Pick<Person, 'id' | 'name' | 'employeeId'>;
+
 export function validateResumePayload(
   raw: unknown,
-  existingPeople: Record<string, Person>
+  existingPeople: Record<string, ResumeIdentity>
 ): ResumeValidationResult {
   const errors: string[] = [];
   const items: ResumePreviewItem[] = [];
@@ -34,8 +36,8 @@ export function validateResumePayload(
     errors.push('Maximum 500 people per import batch.');
   }
 
-  const existingByEmpId = new Map<string, Person>();
-  const existingByName = new Map<string, Person>();
+  const existingByEmpId = new Map<string, ResumeIdentity>();
+  const existingByName = new Map<string, ResumeIdentity>();
   for (const p of Object.values(existingPeople)) {
     if (p.employeeId) existingByEmpId.set(p.employeeId.trim(), p);
     if (p.name) existingByName.set(p.name.trim(), p);
