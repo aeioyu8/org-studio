@@ -132,6 +132,10 @@ npm run build:singlefile # Build standalone offline HTML (dist-singlefile/index.
 
 ---
 
+## Agent tools
+
+[Use the CLI and MCP server](docs/AGENT.md) to create workspaces, analyze scenarios and validate resume batches. Join [Discussions](https://github.com/aeioyu8/org-studio/discussions) for questions and feedback.
+
 ## Roadmap & Community
 
 - [x] Interactive Org Canvas with drag-and-drop reorganization, dual-hat/swap, succession, live diff & undo/redo
